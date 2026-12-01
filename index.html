@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ade Suhada</title>
+<meta name="description" content="Ade Suhada, software engineer in Jakarta. Backends, web and mobile apps, and the firmware that talks to them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="intro">
+      <h1>Ade Suhada</h1>
+      <p class="lede">Software engineer in Jakarta. I build backends, web and mobile apps, and the firmware on the devices that talk to them.</p>
+      <p class="actions">
+        <a class="btn" href="https://github.com/Tobils">GitHub profile</a>
+        <a class="link" href="https://praktis.co">praktis.co</a>
+      </p>
+    </div>
+
+    <figure class="board" aria-label="A circuit board: one chip wired to four connectors labelled firmware, backend, web and mobile">
+      <svg viewBox="0 0 560 420" role="img" aria-hidden="true">
+        <rect class="pcb" x="10" y="10" width="540" height="400" rx="18"/>
+        <g class="hole"><circle cx="40" cy="40" r="13"/><circle cx="520" cy="40" r="13"/><circle cx="40" cy="380" r="13"/><circle cx="520" cy="380" r="13"/></g>
+
+        <g class="traces">
+          <path d="M212 170 H180 L140 130 H67"/><path d="M212 190 H180 L140 150 H67"/><path d="M212 210 H180 L140 170 H67"/><path d="M212 230 H180 L140 190 H67"/><path d="M212 250 H180 L140 210 H67"/>
+          <path d="M348 170 H380 L420 210 H493"/><path d="M348 190 H380 L420 230 H493"/><path d="M348 210 H380 L420 250 H493"/><path d="M348 230 H380 L420 270 H493"/><path d="M348 250 H380 L420 290 H493"/>
+          <path d="M240 142 V110 L200 70 V57"/><path d="M260 142 V110 L220 70 V57"/><path d="M280 142 V110 L240 70 V57"/><path d="M300 142 V110 L260 70 V57"/><path d="M320 142 V110 L280 70 V57"/>
+          <path d="M240 278 V310 L280 350 V363"/><path d="M260 278 V310 L300 350 V363"/><path d="M280 278 V310 L320 350 V363"/><path d="M300 278 V310 L340 350 V363"/><path d="M320 278 V310 L360 350 V363"/>
+        </g>
+
+        <g class="pads">
+          <rect x="202" y="167" width="12" height="6"/><rect x="202" y="187" width="12" height="6"/><rect x="202" y="207" width="12" height="6"/><rect x="202" y="227" width="12" height="6"/><rect x="202" y="247" width="12" height="6"/>
+          <rect x="346" y="167" width="12" height="6"/><rect x="346" y="187" width="12" height="6"/><rect x="346" y="207" width="12" height="6"/><rect x="346" y="227" width="12" height="6"/><rect x="346" y="247" width="12" height="6"/>
+          <rect x="237" y="134" width="6" height="12"/><rect x="257" y="134" width="6" height="12"/><rect x="277" y="134" width="6" height="12"/><rect x="297" y="134" width="6" height="12"/><rect x="317" y="134" width="6" height="12"/>
+          <rect x="237" y="274" width="6" height="12"/><rect x="257" y="274" width="6" height="12"/><rect x="277" y="274" width="6" height="12"/><rect x="297" y="274" width="6" height="12"/><rect x="317" y="274" width="6" height="12"/>
+        </g>
+        <rect class="chip" x="214" y="144" width="132" height="132" rx="6"/>
+        <circle class="pin1" cx="230" cy="160" r="3"/>
+        <text class="chip-label" x="280" y="216" text-anchor="middle">TOBIL</text>
+
+        <g class="vias">
+          <circle cx="60" cy="130" r="7"/><circle cx="60" cy="150" r="7"/><circle cx="60" cy="170" r="7"/><circle cx="60" cy="190" r="7"/><circle cx="60" cy="210" r="7"/>
+          <circle cx="500" cy="210" r="7"/><circle cx="500" cy="230" r="7"/><circle cx="500" cy="250" r="7"/><circle cx="500" cy="270" r="7"/><circle cx="500" cy="290" r="7"/>
+          <circle cx="200" cy="50" r="7"/><circle cx="220" cy="50" r="7"/><circle cx="240" cy="50" r="7"/><circle cx="260" cy="50" r="7"/><circle cx="280" cy="50" r="7"/>
+          <circle cx="280" cy="370" r="7"/><circle cx="300" cy="370" r="7"/><circle cx="320" cy="370" r="7"/><circle cx="340" cy="370" r="7"/><circle cx="360" cy="370" r="7"/>
+        </g>
+
+        <g class="silk">
+          <text x="46" y="110">J1 Firmware</text>
+          <text x="458" y="318">J2 Backend</text>
+          <text x="300" y="56">J3 Web</text>
+          <text x="196" y="376">J4 Mobile</text>
+          <text x="352" y="136">U1</text>
+          <text x="490" y="94" text-anchor="end">rev 2026</text>
+        </g>
+      </svg>
+    </figure>
+  </header>
+
+  <section class="years" aria-labelledby="years-title">
+    <h2 id="years-title">What I built, year by year</h2>
+    <ol class="trace">
+      <li><span class="year">2019</span><div><h3>Embedded and media</h3><p>WebSockets on ESP32, a UART link between a Teensy and an ESP32, GStreamer and VLC players on a Raspberry Pi. Mostly C and C++.</p></div></li>
+      <li><span class="year">2020</span><div><h3>Mobile apps and first backends</h3><p>Flutter chat and shop apps, APIs in Go and Laravel, Spring Boot, and a chatbot on Rasa.</p></div></li>
+      <li><span class="year">2021</span><div><h3>NestJS services</h3><p>Microservices for users and auth, MQTT and Pusher for realtime, email and SMS one-time codes, plus React Native apps.</p></div></li>
+      <li><span class="year">2022</span><div><h3>Infrastructure and messaging</h3><p>Kubernetes deployments, Kafka with NestJS, a Grafana course, Spring services, and a first SwiftUI app.</p></div></li>
+      <li><span class="year">2023</span><div><h3>Python and graphics</h3><p>A Django request logger, a small load balancer, Three.js geometry, and another Flutter app.</p></div></li>
+      <li><span class="year">2024</span><div><h3>Own tooling</h3><p>A Neovim setup in Lua that I keep in my dotfiles, and small Python utilities.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="stack" aria-labelledby="stack-title">
+    <h2 id="stack-title">Tools I work with</h2>
+    <dl>
+      <div><dt>Languages</dt><dd>TypeScript, Go, Python, Java, Kotlin, Dart, C and C++, PHP</dd></div>
+      <div><dt>Backend</dt><dd>NestJS, Django, Spring Boot, Laravel, PostgreSQL, Kafka, MQTT</dd></div>
+      <div><dt>Apps</dt><dd>React, Vue, Flutter, React Native</dd></div>
+      <div><dt>Devices and ops</dt><dd>ESP32, Raspberry Pi, Docker, Kubernetes, Grafana</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <p>Ade Suhada, Jakarta</p>
+    <a class="link" href="https://github.com/Tobils">github.com/Tobils</a>
+  </div>
+</footer>
+</body>
+</html>
