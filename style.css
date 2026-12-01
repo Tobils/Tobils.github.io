@@ -53,7 +53,7 @@ a:focus-visible {
   grid-template-columns: 5fr 7fr;
   gap: 48px;
   align-items: center;
-  min-height: min(100svh, 880px);
+  min-height: min(100svh, 760px);
   padding: 64px 0;
 }
 
@@ -123,8 +123,8 @@ h1 {
 /* The one load moment: current runs along the traces once */
 @media (prefers-reduced-motion: no-preference) {
   .traces path {
-    stroke-dasharray: 260;
-    stroke-dashoffset: 260;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
     animation: run 1.4s var(--ease) 0.2s forwards;
   }
 }
@@ -214,6 +214,10 @@ h3 {
   border-top: 1px solid var(--hairline);
   color: var(--silk-3);
   font-size: 15px;
+}
+
+@media (max-width: 600px) {
+  .silk text { font-size: 20px; }
 }
 
 @media (max-width: 860px) {
