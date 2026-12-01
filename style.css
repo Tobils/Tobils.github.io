@@ -101,8 +101,19 @@ h1 {
 .link:hover { color: var(--silk); }
 
 /* The board */
-.board { margin: 0; }
+.board { position: relative; margin: 0; }
 .board svg { display: block; width: 100%; height: auto; }
+/* board.js draws the same board in 3D on top and hides the SVG once it is ready */
+.board canvas {
+  position: absolute;
+  inset: -10% 0;
+  width: 100%;
+  height: 120%;
+  opacity: 0;
+  transition: opacity 400ms var(--ease);
+}
+.board.is-3d canvas { opacity: 1; }
+.board.is-3d svg { visibility: hidden; }
 
 .pcb { fill: var(--mask-raised); stroke: var(--trace); stroke-width: 2; }
 .hole circle { fill: var(--mask); stroke: var(--gold); stroke-width: 4; }
