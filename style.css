@@ -117,7 +117,8 @@ h1 {
 .vias circle { fill: var(--mask); stroke: var(--gold); stroke-width: 4; }
 .chip { fill: #0a1813; stroke: #1f3a2f; stroke-width: 2; }
 .pin1 { fill: var(--silk-3); }
-.chip-label { fill: var(--silk-3); font-size: 16px; font-stretch: 125%; letter-spacing: 0; }
+.chip-label { fill: var(--silk-2); font-size: 15px; font-stretch: 125%; letter-spacing: 0; }
+.chip-sub { fill: var(--silk-3); font-size: 8.5px; letter-spacing: 0.04em; }
 .silk text { fill: var(--silk-2); font-size: 14px; font-stretch: 110%; }
 
 /* The one load moment: current runs along the traces once */
@@ -287,3 +288,104 @@ main, footer { position: relative; }
   .has-3d .trace li::before { top: auto; bottom: calc(8svh + 24px); }
   .has-3d .stack { justify-content: end; padding-bottom: 8svh; }
 }
+
+/* With the 3D board, the name is printed on the chip; the HTML intro stays for search and screen readers */
+.hint { display: none; }
+.has-3d .hero { position: relative; min-height: 100svh; }
+.has-3d .intro {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.has-3d .hint {
+  display: block;
+  position: absolute;
+  bottom: 88px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--silk-3);
+  font-size: 15px;
+}
+
+/* Callouts: in 3D mode each year's card is pinned to its part of the board by board.js */
+.years-nav, #leader { display: none; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.has-3d main { pointer-events: none; }
+.has-3d main a, .has-3d .trace li > div.is-active, .has-3d .stack { pointer-events: auto; }
+.has-3d #scene { pointer-events: auto; }
+.has-3d .years > h2,
+.has-3d .trace::before,
+.has-3d .trace li::before,
+.has-3d .trace .year {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.has-3d .trace { margin: 0; padding: 0; max-width: none; }
+.has-3d .trace li { display: block; min-height: 100svh; padding: 0; }
+.has-3d .trace li > div {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 340px;
+  max-width: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.has-3d .trace li > div::before {
+  content: attr(data-year);
+  display: block;
+  color: var(--gold);
+  font-stretch: 125%;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.has-3d #leader {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+}
+#leader polyline { stroke: var(--gold); stroke-width: 1.5; }
+#leader circle { fill: none; stroke: var(--gold); stroke-width: 2; }
+.has-3d .years-nav {
+  display: flex;
+  gap: 4px;
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 3;
+  transform: translateX(-50%);
+  padding: 4px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: rgba(13, 42, 32, 0.88);
+}
+.years-nav a {
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--silk-3);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  transition: color 160ms var(--ease), background-color 160ms var(--ease);
+}
+.years-nav a:hover { color: var(--silk); }
+.years-nav a[aria-current] { color: var(--mask); background: var(--gold); }
+@media (max-width: 600px) {
+  .has-3d .trace li > div { width: calc(100vw - 32px); }
+  .years-nav a { padding: 6px 7px; }
+}
+
+.has-3d .stack { padding-bottom: 96px; }

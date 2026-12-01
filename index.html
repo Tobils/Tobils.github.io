@@ -8,11 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <main>
   <header class="hero" data-pose="hero">
+    <p class="hint" aria-hidden="true">Scroll to explore the board</p>
     <div class="intro">
       <h1>Ade Suhada</h1>
       <p class="lede">Software engineer in Jakarta, from firmware to web and mobile apps.</p>
@@ -38,7 +39,9 @@
         </g>
         <rect class="chip" x="214" y="144" width="132" height="132" rx="6"/>
         <circle class="pin1" cx="230" cy="160" r="3"/>
-        <text class="chip-label" x="280" y="216" text-anchor="middle">TOBIL</text>
+        <text class="chip-label" x="280" y="206" text-anchor="middle">ADE SUHADA</text>
+        <text class="chip-label chip-sub" x="280" y="226" text-anchor="middle">SOFTWARE ENGINEER</text>
+        <text class="chip-label chip-sub" x="280" y="240" text-anchor="middle">JAKARTA</text>
 
         <g class="vias">
           <circle data-group="firmware" cx="60" cy="130" r="7"/><circle data-group="firmware" cx="60" cy="150" r="7"/><circle data-group="firmware" cx="60" cy="170" r="7"/><circle data-group="firmware" cx="60" cy="190" r="7"/><circle data-group="firmware" cx="60" cy="210" r="7"/>
@@ -62,14 +65,18 @@
   <section class="years" aria-labelledby="years-title">
     <h2 id="years-title">What I built, year by year</h2>
     <ol class="trace">
-      <li id="y2019" data-pose="firmware"><span class="year">2019</span><div><p class="port">J1 Firmware</p><h3>Embedded and media</h3><p>WebSockets on ESP32, a UART link between a Teensy and an ESP32, GStreamer and VLC players on a Raspberry Pi. Mostly C and C++.</p></div></li>
-      <li id="y2020" data-pose="mobile"><span class="year">2020</span><div><p class="port">J4 Mobile</p><h3>Mobile apps and first backends</h3><p>Flutter chat and shop apps, APIs in Go and Laravel, Spring Boot, and a chatbot on Rasa.</p></div></li>
-      <li id="y2021" data-pose="backend"><span class="year">2021</span><div><p class="port">J2 Backend</p><h3>NestJS services</h3><p>Microservices for users and auth, MQTT and Pusher for realtime, email and SMS one-time codes, plus React Native apps.</p></div></li>
-      <li id="y2022" data-pose="infra"><span class="year">2022</span><div><p class="port">U1, the chip</p><h3>Infrastructure and messaging</h3><p>Kubernetes deployments, Kafka with NestJS, a Grafana course, Spring services, and a first SwiftUI app.</p></div></li>
-      <li id="y2023" data-pose="web"><span class="year">2023</span><div><p class="port">J3 Web</p><h3>Python and graphics</h3><p>A Django request logger, a small load balancer, Three.js geometry, and another Flutter app.</p></div></li>
-      <li id="y2024" data-pose="tooling"><span class="year">2024</span><div><p class="port">U1, the chip</p><h3>Own tooling</h3><p>A Neovim setup in Lua that I keep in my dotfiles, and small Python utilities.</p></div></li>
+      <li id="y2019" data-pose="firmware"><span class="year">2019</span><div data-year="2019"><p class="port">J1 Firmware</p><h3>Embedded and media</h3><p>WebSockets on ESP32, a UART link between a Teensy and an ESP32, GStreamer and VLC players on a Raspberry Pi. Mostly C and C++.</p></div></li>
+      <li id="y2020" data-pose="mobile"><span class="year">2020</span><div data-year="2020"><p class="port">J4 Mobile</p><h3>Mobile apps and first backends</h3><p>Flutter chat and shop apps, APIs in Go and Laravel, Spring Boot, and a chatbot on Rasa.</p></div></li>
+      <li id="y2021" data-pose="backend"><span class="year">2021</span><div data-year="2021"><p class="port">J2 Backend</p><h3>NestJS services</h3><p>Microservices for users and auth, MQTT and Pusher for realtime, email and SMS one-time codes, plus React Native apps.</p></div></li>
+      <li id="y2022" data-pose="infra"><span class="year">2022</span><div data-year="2022"><p class="port">U1, the chip</p><h3>Infrastructure and messaging</h3><p>Kubernetes deployments, Kafka with NestJS, a Grafana course, Spring services, and a first SwiftUI app.</p></div></li>
+      <li id="y2023" data-pose="web"><span class="year">2023</span><div data-year="2023"><p class="port">J3 Web</p><h3>Python and graphics</h3><p>A Django request logger, a small load balancer, Three.js geometry, and another Flutter app.</p></div></li>
+      <li id="y2024" data-pose="tooling"><span class="year">2024</span><div data-year="2024"><p class="port">U1, the chip</p><h3>Own tooling</h3><p>A Neovim setup in Lua that I keep in my dotfiles, and small Python utilities.</p></div></li>
     </ol>
   </section>
+  <nav class="years-nav" aria-label="Years">
+    <a href="#y2019">2019</a><a href="#y2020">2020</a><a href="#y2021">2021</a><a href="#y2022">2022</a><a href="#y2023">2023</a><a href="#y2024">2024</a>
+  </nav>
+  <svg id="leader" aria-hidden="true"><polyline fill="none" points=""/><circle r="6" cx="-20" cy="-20"/></svg>
 
   <section class="stack" data-pose="tools" aria-labelledby="stack-title">
     <h2 id="stack-title">Tools I work with</h2>
@@ -94,6 +101,6 @@
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
 } }
 </script>
-<script type="module" src="board.js?v=4"></script>
+<script type="module" src="board.js?v=6"></script>
 </body>
 </html>

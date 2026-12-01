@@ -19,13 +19,13 @@ const num = (el, a) => parseFloat(el.getAttribute(a));
 // Board poses per section. rot: turn so that connector faces the camera; focus: point brought to centre;
 // elev/dist: camera angle and distance; ox: desktop shift right (share of width); oy: phone shift down
 const POSES = {
-  hero:     { rot: 0,                focus: [0, 0],       elev: 50, dist: 10, ox: 0.14, oy: 0.2,   lit: "all" },
-  firmware: { rot: Math.PI / 2,      focus: [-1.5, -0.4], elev: 46, dist: 6.6, ox: 0.24, oy: -0.18, lit: "firmware" },
-  mobile:   { rot: 0,                focus: [0.3, 1.3],   elev: 46, dist: 6.6, ox: 0.24, oy: -0.18, lit: "mobile" },
-  backend:  { rot: -Math.PI / 2,     focus: [1.5, 0.4],   elev: 46, dist: 6.6, ox: 0.24, oy: -0.18, lit: "backend" },
-  infra:    { rot: -Math.PI * 0.75,  focus: [0, 0],       elev: 18, dist: 5.6, ox: 0.24, oy: -0.18, lit: "chip" },
-  web:      { rot: -Math.PI,         focus: [-0.3, -1.3], elev: 46, dist: 6.6, ox: 0.24, oy: -0.18, lit: "web" },
-  tooling:  { rot: -Math.PI * 1.25,  focus: [0, 0],       elev: 80, dist: 4.6, ox: 0.24, oy: -0.18, lit: "chip" },
+  hero:     { rot: 0,                focus: [0, 0],       elev: 72, dist: 5, ox: 0, oy: 0, md: 0.8,  lit: "all" },
+  firmware: { rot: Math.PI / 2,      focus: [-1.5, -0.4], elev: 46, dist: 8.2, ox: 0.2, oy: -0.18, lit: "firmware" },
+  mobile:   { rot: 0,                focus: [0.3, 1.3],   elev: 46, dist: 8.2, ox: 0.2, oy: -0.18, lit: "mobile" },
+  backend:  { rot: -Math.PI / 2,     focus: [1.5, 0.4],   elev: 46, dist: 8.2, ox: 0.2, oy: -0.18, lit: "backend" },
+  infra:    { rot: -Math.PI * 0.75,  focus: [0, 0],       elev: 18, dist: 7, ox: 0.2, oy: -0.18, lit: "chip" },
+  web:      { rot: -Math.PI,         focus: [-0.3, -1.3], elev: 46, dist: 8.2, ox: 0.2, oy: -0.18, lit: "web" },
+  tooling:  { rot: -Math.PI * 1.25,  focus: [0, 0],       elev: 80, dist: 5.8, ox: 0.2, oy: -0.18, lit: "chip" },
   tools:    { rot: -Math.PI * 2,     focus: [0, 0],       elev: 56, dist: 11.5, ox: 0.16, oy: -0.18, lit: "all" },
 };
 const sections = [...document.querySelectorAll("[data-pose]")];
@@ -144,13 +144,47 @@ function label(el, y, color) {
   board.add(plane);
 }
 svg.querySelectorAll(".silk text").forEach((t) => label(t, 0.004, "#bcc7b8"));
-label(svg.querySelector(".chip-label"), 0.182, "#8fa293");
+svg.querySelectorAll(".chip-label").forEach((t) => label(t, 0.182, t.classList.contains("chip-sub") ? "#8fa293" : "#d6dccf"));
 
 // One signal per trace; its brightness follows how lit its connector is
 const pulses = paths.map((p, i) => {
   const m = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 8), new THREE.MeshBasicMaterial({ color: 0xf6e3a6, transparent: true, toneMapped: false }));
   board.add(m);
   return { m, ...p, t: (i * 0.37) % 1, speed: 0.3 + (i % 4) * 0.05 };
+});
+
+// ---- callouts: each year's card is pinned to its part of the board ----
+const ANCHORS = { // board-local points the leader line starts from
+  firmware: [-2.2, 0.02, -0.4], mobile: [0.4, 0.02, 1.6], backend: [2.2, 0.02, 0.5],
+  infra: [0, 0.18, 0], web: [-0.4, 0.02, -1.6], tooling: [0, 0.18, 0],
+};
+const cards = sections.map((s) => (ANCHORS[s.dataset.pose] ? s.querySelector(":scope > div") : null));
+const navLinks = [...document.querySelectorAll(".years-nav a")];
+const leader = document.getElementById("leader");
+const leaderPath = leader.querySelector("polyline");
+const leaderDot = leader.querySelector("circle");
+const hint = document.querySelector(".hint");
+
+// Click targets: an invisible box over each connector's pads, and the chip
+const HIT_TO_SECTION = { firmware: "y2019", mobile: "y2020", backend: "y2021", chip: "y2022", web: "y2023" };
+const hitMat = new THREE.MeshBasicMaterial({ visible: false });
+const hits = GROUPS.map((g) => {
+  const pts = [...svg.querySelectorAll(`.vias circle[data-group="${g}"]`)].map((c) => [X(num(c, "cx")), Z(num(c, "cy"))]);
+  const xs = pts.map((p) => p[0]), zs = pts.map((p) => p[1]);
+  const w = Math.max(...xs) - Math.min(...xs) + 0.6, d = Math.max(...zs) - Math.min(...zs) + 0.6;
+  const box = new THREE.Mesh(new THREE.BoxGeometry(w, 0.3, d), hitMat);
+  box.position.set((Math.max(...xs) + Math.min(...xs)) / 2, 0.1, (Math.max(...zs) + Math.min(...zs)) / 2);
+  box.userData.group = g;
+  board.add(box);
+  return box;
+});
+chip.userData.group = "chip";
+hits.push(chip);
+const raycaster = new THREE.Raycaster();
+let hovered = null, pointerSeen = false;
+canvas.addEventListener("click", () => {
+  const id = hovered && HIT_TO_SECTION[hovered];
+  if (id) document.getElementById(id).scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
 });
 
 // ---- scroll to pose ----
@@ -170,6 +204,7 @@ function poseAt(f) {
   const a = POSES[sections[i].dataset.pose], b = POSES[sections[i + 1].dataset.pose];
   const out = {};
   for (const k of ["rot", "elev", "dist", "ox", "oy"]) out[k] = lerp(a[k], b[k], t);
+  out.md = lerp(a.md ?? 1.15, b.md ?? 1.15, t);
   out.fx = lerp(a.focus[0], b.focus[0], t);
   out.fz = lerp(a.focus[1], b.focus[1], t);
   out.lit = Object.fromEntries([...GROUPS, "chip"].map((g) => {
@@ -193,13 +228,75 @@ addEventListener("resize", resize);
 resize();
 
 const pointer = { x: 0, y: 0 };
-addEventListener("pointermove", (e) => { pointer.x = (e.clientX / innerWidth) * 2 - 1; pointer.y = (e.clientY / innerHeight) * 2 - 1; });
+addEventListener("pointermove", (e) => {
+  pointer.x = (e.clientX / innerWidth) * 2 - 1;
+  pointer.y = (e.clientY / innerHeight) * 2 - 1;
+  pointerSeen = true;
+});
 
 const tmp = new THREE.Vector3();
+const smooth = (a, b, x) => THREE.MathUtils.smoothstep(x, a, b);
+
+function placeCallout(f) {
+  hint.style.opacity = 1 - smooth(0.05, 0.3, f);
+  const active = Math.round(f);
+  sections.forEach((_, i) => navLinks[i - 1]?.toggleAttribute("aria-current", i === active)); // nav lists the years only
+  cards.forEach((card, i) => {
+    if (!card) return;
+    const show = i === active ? 1 - smooth(0.18, 0.42, Math.abs(f - i)) : 0;
+    card.style.opacity = show;
+    card.classList.toggle("is-active", show > 0.5);
+  });
+  const card = cards[active];
+  const show = card ? 1 - smooth(0.18, 0.42, Math.abs(f - active)) : 0;
+  leader.style.opacity = show;
+  if (!card || show === 0) return;
+
+  tmp.set(...ANCHORS[sections[active].dataset.pose]).applyMatrix4(board.matrixWorld).project(camera);
+  const ax = (tmp.x + 1) / 2 * width, ay = (1 - tmp.y) / 2 * height;
+  const w = card.offsetWidth, h = card.offsetHeight;
+  const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), Math.max(lo, hi));
+  const top = 24, bottom = height - 96; // keep clear of the year nav
+  let x, y, side;
+  if (width < 600) { // phones: dock the card at the bottom, above the year nav
+    x = 16; y = bottom - h; side = "below";
+  } else {
+    // put the card beside the board's on-screen box, on the free side nearest the part
+    const box = { l: Infinity, r: -Infinity, t: Infinity, b: -Infinity };
+    for (const [cx, cz] of [[-2.7, -2], [2.7, -2], [-2.7, 2], [2.7, 2]]) {
+      tmp.set(cx, 0, cz).applyMatrix4(board.matrixWorld).project(camera);
+      const sx = (tmp.x + 1) / 2 * width, sy = (1 - tmp.y) / 2 * height;
+      box.l = Math.min(box.l, sx); box.r = Math.max(box.r, sx); box.t = Math.min(box.t, sy); box.b = Math.max(box.b, sy);
+    }
+    const options = [
+      { side: "left", fits: box.l - 32 - w >= 24, d: ax - box.l, x: box.l - 32 - w, y: clamp(ay - h / 2, top, bottom - h) },
+      { side: "right", fits: box.r + 32 + w <= width - 24, d: box.r - ax, x: box.r + 32, y: clamp(ay - h / 2, top, bottom - h) },
+      { side: "above", fits: box.t - 32 - h >= top, d: ay - box.t, x: clamp(ax - w / 2, 24, width - 24 - w), y: box.t - 32 - h },
+      { side: "below", fits: box.b + 32 + h <= bottom, d: box.b - ay, x: clamp(ax - w / 2, 24, width - 24 - w), y: box.b + 32 },
+    ].filter((o) => o.fits).sort((a, b) => a.d - b.d);
+    // no free side (board fills the screen): sit on the left edge over the board
+    ({ x, y, side } = options[0] ?? { side: "left", x: 24, y: clamp(ay - h / 2, top, bottom - h) });
+  }
+  card.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+  // PCB-style leader: out from the part, one bend, into the nearest card edge
+  let pts;
+  if (side === "left" || side === "right") {
+    const ex = side === "left" ? x + w : x, ey = clamp(ay, y + 20, y + h - 20);
+    pts = [[ax, ay], [ex + (side === "left" ? 1 : -1) * Math.min(Math.abs(ax - ex) / 2, 48), ay], [ex, ey]];
+  } else {
+    const ey = side === "above" ? y + h : y, ex = clamp(ax, x + 20, x + w - 20);
+    pts = [[ax, ay], [ax, ey + (side === "above" ? 1 : -1) * Math.min(Math.abs(ay - ey) / 2, 48)], [ex, ey]];
+  }
+  leaderPath.setAttribute("points", pts.map((p) => p.map(Math.round).join(",")).join(" "));
+  leaderDot.setAttribute("cx", ax);
+  leaderDot.setAttribute("cy", ay);
+}
+
 function frame(dt, intro, snap) {
-  const target = poseAt(sectionProgress());
+  const f = sectionProgress();
+  const target = poseAt(f);
   const k = reduce || snap ? 1 : 1 - Math.exp(-dt * 6); // smooth follow, but land on the right pose at load
-  for (const key of ["rot", "elev", "dist", "ox", "oy", "fx", "fz"]) cur[key] = lerp(cur[key], target[key], k);
+  for (const key of ["rot", "elev", "dist", "ox", "oy", "fx", "fz", "md"]) cur[key] = lerp(cur[key], target[key], k);
   cur.lit = target.lit;
 
   const wide = width >= 860;
@@ -207,14 +304,19 @@ function frame(dt, intro, snap) {
   spin.rotation.x = reduce ? 0 : pointer.y * 0.04 + (1 - intro) * 0.3;
   spin.position.y = (1 - intro) * -0.5;
   board.position.set(-cur.fx, 0, -cur.fz);
-  const dist = cur.dist * (wide ? 1 : 1.15);
+  const dist = cur.dist * (wide ? 1 : cur.md);
   const e = THREE.MathUtils.degToRad(cur.elev);
   camera.position.set(0, Math.sin(e) * dist, Math.cos(e) * dist);
   camera.lookAt(0, 0, 0);
   if (wide) camera.setViewOffset(width, height, -cur.ox * width, 0, width, height);
   else camera.setViewOffset(width, height, 0, -cur.oy * height, width, height);
 
-  for (const g of GROUPS) traceMat[g].color.copy(C.dim).lerp(C.lit, cur.lit[g] * 0.8);
+  if (pointerSeen) {
+    raycaster.setFromCamera({ x: pointer.x, y: -pointer.y }, camera);
+    hovered = raycaster.intersectObjects(hits, false)[0]?.object.userData.group ?? null;
+    canvas.style.cursor = hovered ? "pointer" : "";
+  }
+  for (const g of GROUPS) traceMat[g].color.copy(C.dim).lerp(C.lit, Math.min(1, cur.lit[g] * 0.8 + (hovered === g ? 0.4 : 0)));
   for (const p of pulses) {
     if (!reduce) p.t = (p.t + dt * p.speed) % 1;
     p.curve.getPointAt(p.t, tmp);
@@ -224,8 +326,12 @@ function frame(dt, intro, snap) {
     p.m.scale.setScalar((Math.sin(p.t * Math.PI) * 0.8 + 0.2) * (0.6 + w * 0.6));
   }
   renderer.render(scene, camera);
+  placeCallout(f);
 }
 
+// ?at=y2021 opens the page on that year (shareable link, also used for screenshots)
+const at = new URLSearchParams(location.search).get("at");
+if (at) document.getElementById(at)?.scrollIntoView({ block: "center", behavior: "instant" });
 let last = -1, intro = reduce || sectionProgress() > 0.5 ? 1 : 0, failed = false; // no rise-in when landing mid-page
 function loop(now) {
   if (failed) return;
