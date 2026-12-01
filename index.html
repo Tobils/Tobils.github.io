@@ -8,11 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <main>
-  <header class="hero">
+  <header class="hero" data-pose="hero">
     <div class="intro">
       <h1>Ade Suhada</h1>
       <p class="lede">Software engineer in Jakarta. I build backends, web and mobile apps, and the firmware on the devices that talk to them.</p>
@@ -28,10 +28,10 @@
         <g class="hole"><circle cx="40" cy="40" r="13"/><circle cx="520" cy="40" r="13"/><circle cx="40" cy="380" r="13"/><circle cx="520" cy="380" r="13"/></g>
 
         <g class="traces">
-          <path pathLength="1" d="M212 170 H180 L140 130 H67"/><path pathLength="1" d="M212 190 H180 L140 150 H67"/><path pathLength="1" d="M212 210 H180 L140 170 H67"/><path pathLength="1" d="M212 230 H180 L140 190 H67"/><path pathLength="1" d="M212 250 H180 L140 210 H67"/>
-          <path pathLength="1" d="M348 170 H380 L420 210 H493"/><path pathLength="1" d="M348 190 H380 L420 230 H493"/><path pathLength="1" d="M348 210 H380 L420 250 H493"/><path pathLength="1" d="M348 230 H380 L420 270 H493"/><path pathLength="1" d="M348 250 H380 L420 290 H493"/>
-          <path pathLength="1" d="M240 142 V110 L200 70 V57"/><path pathLength="1" d="M260 142 V110 L220 70 V57"/><path pathLength="1" d="M280 142 V110 L240 70 V57"/><path pathLength="1" d="M300 142 V110 L260 70 V57"/><path pathLength="1" d="M320 142 V110 L280 70 V57"/>
-          <path pathLength="1" d="M240 278 V310 L280 350 V363"/><path pathLength="1" d="M260 278 V310 L300 350 V363"/><path pathLength="1" d="M280 278 V310 L320 350 V363"/><path pathLength="1" d="M300 278 V310 L340 350 V363"/><path pathLength="1" d="M320 278 V310 L360 350 V363"/>
+          <path data-group="firmware" pathLength="1" d="M212 170 H180 L140 130 H67"/><path data-group="firmware" pathLength="1" d="M212 190 H180 L140 150 H67"/><path data-group="firmware" pathLength="1" d="M212 210 H180 L140 170 H67"/><path data-group="firmware" pathLength="1" d="M212 230 H180 L140 190 H67"/><path data-group="firmware" pathLength="1" d="M212 250 H180 L140 210 H67"/>
+          <path data-group="backend" pathLength="1" d="M348 170 H380 L420 210 H493"/><path data-group="backend" pathLength="1" d="M348 190 H380 L420 230 H493"/><path data-group="backend" pathLength="1" d="M348 210 H380 L420 250 H493"/><path data-group="backend" pathLength="1" d="M348 230 H380 L420 270 H493"/><path data-group="backend" pathLength="1" d="M348 250 H380 L420 290 H493"/>
+          <path data-group="web" pathLength="1" d="M240 142 V110 L200 70 V57"/><path data-group="web" pathLength="1" d="M260 142 V110 L220 70 V57"/><path data-group="web" pathLength="1" d="M280 142 V110 L240 70 V57"/><path data-group="web" pathLength="1" d="M300 142 V110 L260 70 V57"/><path data-group="web" pathLength="1" d="M320 142 V110 L280 70 V57"/>
+          <path data-group="mobile" pathLength="1" d="M240 278 V310 L280 350 V363"/><path data-group="mobile" pathLength="1" d="M260 278 V310 L300 350 V363"/><path data-group="mobile" pathLength="1" d="M280 278 V310 L320 350 V363"/><path data-group="mobile" pathLength="1" d="M300 278 V310 L340 350 V363"/><path data-group="mobile" pathLength="1" d="M320 278 V310 L360 350 V363"/>
         </g>
 
         <g class="pads">
@@ -45,10 +45,10 @@
         <text class="chip-label" x="280" y="216" text-anchor="middle">TOBIL</text>
 
         <g class="vias">
-          <circle cx="60" cy="130" r="7"/><circle cx="60" cy="150" r="7"/><circle cx="60" cy="170" r="7"/><circle cx="60" cy="190" r="7"/><circle cx="60" cy="210" r="7"/>
-          <circle cx="500" cy="210" r="7"/><circle cx="500" cy="230" r="7"/><circle cx="500" cy="250" r="7"/><circle cx="500" cy="270" r="7"/><circle cx="500" cy="290" r="7"/>
-          <circle cx="200" cy="50" r="7"/><circle cx="220" cy="50" r="7"/><circle cx="240" cy="50" r="7"/><circle cx="260" cy="50" r="7"/><circle cx="280" cy="50" r="7"/>
-          <circle cx="280" cy="370" r="7"/><circle cx="300" cy="370" r="7"/><circle cx="320" cy="370" r="7"/><circle cx="340" cy="370" r="7"/><circle cx="360" cy="370" r="7"/>
+          <circle data-group="firmware" cx="60" cy="130" r="7"/><circle data-group="firmware" cx="60" cy="150" r="7"/><circle data-group="firmware" cx="60" cy="170" r="7"/><circle data-group="firmware" cx="60" cy="190" r="7"/><circle data-group="firmware" cx="60" cy="210" r="7"/>
+          <circle data-group="backend" cx="500" cy="210" r="7"/><circle data-group="backend" cx="500" cy="230" r="7"/><circle data-group="backend" cx="500" cy="250" r="7"/><circle data-group="backend" cx="500" cy="270" r="7"/><circle data-group="backend" cx="500" cy="290" r="7"/>
+          <circle data-group="web" cx="200" cy="50" r="7"/><circle data-group="web" cx="220" cy="50" r="7"/><circle data-group="web" cx="240" cy="50" r="7"/><circle data-group="web" cx="260" cy="50" r="7"/><circle data-group="web" cx="280" cy="50" r="7"/>
+          <circle data-group="mobile" cx="280" cy="370" r="7"/><circle data-group="mobile" cx="300" cy="370" r="7"/><circle data-group="mobile" cx="320" cy="370" r="7"/><circle data-group="mobile" cx="340" cy="370" r="7"/><circle data-group="mobile" cx="360" cy="370" r="7"/>
         </g>
 
         <g class="silk">
@@ -66,16 +66,16 @@
   <section class="years" aria-labelledby="years-title">
     <h2 id="years-title">What I built, year by year</h2>
     <ol class="trace">
-      <li><span class="year">2019</span><div><h3>Embedded and media</h3><p>WebSockets on ESP32, a UART link between a Teensy and an ESP32, GStreamer and VLC players on a Raspberry Pi. Mostly C and C++.</p></div></li>
-      <li><span class="year">2020</span><div><h3>Mobile apps and first backends</h3><p>Flutter chat and shop apps, APIs in Go and Laravel, Spring Boot, and a chatbot on Rasa.</p></div></li>
-      <li><span class="year">2021</span><div><h3>NestJS services</h3><p>Microservices for users and auth, MQTT and Pusher for realtime, email and SMS one-time codes, plus React Native apps.</p></div></li>
-      <li><span class="year">2022</span><div><h3>Infrastructure and messaging</h3><p>Kubernetes deployments, Kafka with NestJS, a Grafana course, Spring services, and a first SwiftUI app.</p></div></li>
-      <li><span class="year">2023</span><div><h3>Python and graphics</h3><p>A Django request logger, a small load balancer, Three.js geometry, and another Flutter app.</p></div></li>
-      <li><span class="year">2024</span><div><h3>Own tooling</h3><p>A Neovim setup in Lua that I keep in my dotfiles, and small Python utilities.</p></div></li>
+      <li id="y2019" data-pose="firmware"><span class="year">2019</span><div><p class="port">J1 Firmware</p><h3>Embedded and media</h3><p>WebSockets on ESP32, a UART link between a Teensy and an ESP32, GStreamer and VLC players on a Raspberry Pi. Mostly C and C++.</p></div></li>
+      <li id="y2020" data-pose="mobile"><span class="year">2020</span><div><p class="port">J4 Mobile</p><h3>Mobile apps and first backends</h3><p>Flutter chat and shop apps, APIs in Go and Laravel, Spring Boot, and a chatbot on Rasa.</p></div></li>
+      <li id="y2021" data-pose="backend"><span class="year">2021</span><div><p class="port">J2 Backend</p><h3>NestJS services</h3><p>Microservices for users and auth, MQTT and Pusher for realtime, email and SMS one-time codes, plus React Native apps.</p></div></li>
+      <li id="y2022" data-pose="infra"><span class="year">2022</span><div><p class="port">U1, the chip</p><h3>Infrastructure and messaging</h3><p>Kubernetes deployments, Kafka with NestJS, a Grafana course, Spring services, and a first SwiftUI app.</p></div></li>
+      <li id="y2023" data-pose="web"><span class="year">2023</span><div><p class="port">J3 Web</p><h3>Python and graphics</h3><p>A Django request logger, a small load balancer, Three.js geometry, and another Flutter app.</p></div></li>
+      <li id="y2024" data-pose="tooling"><span class="year">2024</span><div><p class="port">U1, the chip</p><h3>Own tooling</h3><p>A Neovim setup in Lua that I keep in my dotfiles, and small Python utilities.</p></div></li>
     </ol>
   </section>
 
-  <section class="stack" aria-labelledby="stack-title">
+  <section class="stack" data-pose="tools" aria-labelledby="stack-title">
     <h2 id="stack-title">Tools I work with</h2>
     <dl>
       <div><dt>Languages</dt><dd>TypeScript, Go, Python, Java, Kotlin, Dart, C and C++, PHP</dd></div>
@@ -98,6 +98,6 @@
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
 } }
 </script>
-<script type="module" src="board.js"></script>
+<script type="module" src="board.js?v=3"></script>
 </body>
 </html>

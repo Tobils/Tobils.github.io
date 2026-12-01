@@ -103,17 +103,6 @@ h1 {
 /* The board */
 .board { position: relative; margin: 0; }
 .board svg { display: block; width: 100%; height: auto; }
-/* board.js draws the same board in 3D on top and hides the SVG once it is ready */
-.board canvas {
-  position: absolute;
-  inset: -10% 0;
-  width: 100%;
-  height: 120%;
-  opacity: 0;
-  transition: opacity 400ms var(--ease);
-}
-.board.is-3d canvas { opacity: 1; }
-.board.is-3d svg { visibility: hidden; }
 
 .pcb { fill: var(--mask-raised); stroke: var(--trace); stroke-width: 2; }
 .hole circle { fill: var(--mask); stroke: var(--gold); stroke-width: 4; }
@@ -243,4 +232,55 @@ h3 {
   .trace li { grid-template-columns: 1fr; gap: 0; }
   .trace li::before { left: -40px; }
   .stack dl { grid-template-columns: 1fr; gap: 24px; }
+}
+
+/* Scroll mode: board.js pins the 3D board behind the page (html.has-3d) and turns it per section.
+   Without it, everything above is the whole page. */
+.port {
+  color: var(--silk-3);
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 600ms var(--ease);
+}
+main, footer { position: relative; }
+.has-3d #scene { opacity: 1; }
+.has-3d .board svg { visibility: hidden; }
+.has-3d .years { border-top: 0; padding-bottom: 0; }
+.has-3d .trace::before { top: 50svh; bottom: 50svh; }
+.has-3d .trace li {
+  min-height: 100svh;
+  align-items: center;
+  padding-bottom: 0;
+}
+.has-3d .trace li::before { top: calc(50% - 12px); }
+.has-3d .trace li > div,
+.has-3d .stack dl {
+  max-width: 400px;
+  padding: 24px;
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  background: rgba(13, 42, 32, 0.88);
+}
+.has-3d .stack {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.has-3d .stack dl { grid-template-columns: 1fr; gap: 20px; }
+
+@media (max-width: 860px) {
+  .has-3d .hero { min-height: 100svh; align-content: start; }
+  .has-3d .board { display: none; }
+  .has-3d .trace li { align-content: end; padding-bottom: 8svh; }
+  .has-3d .trace li::before { top: auto; bottom: calc(8svh + 24px); }
+  .has-3d .stack { justify-content: end; padding-bottom: 8svh; }
 }
