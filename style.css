@@ -58,16 +58,16 @@ a:focus-visible {
 }
 
 h1 {
-  font-size: clamp(48px, 7vw, 96px);
+  font-size: clamp(40px, 5vw, 64px);
   line-height: 1;
   font-weight: 500;
   letter-spacing: -0.02em;
 }
 
 .lede {
-  margin-top: 24px;
-  max-width: 34ch;
-  font-size: 20px;
+  margin-top: 16px;
+  max-width: 30ch;
+  font-size: 18px;
   color: var(--silk-2);
 }
 
@@ -209,6 +209,7 @@ h3 {
 .foot {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 16px;
   padding: 32px 0 48px;
   border-top: 1px solid var(--hairline);
@@ -220,11 +221,13 @@ h3 {
   .silk text { font-size: 20px; }
 }
 
+.links { display: flex; align-items: center; gap: 24px; }
+
 @media (max-width: 860px) {
   main, footer { padding: 0 16px; }
   .foot { flex-direction: column; padding-bottom: 40px; }
   .hero { grid-template-columns: 1fr; min-height: auto; padding: 48px 0 64px; gap: 40px; }
-  h1 { font-size: 48px; }
+  h1 { font-size: 40px; }
   .lede { font-size: 18px; }
   .years, .stack { padding: 64px 0; }
   h2 { font-size: 26px; }

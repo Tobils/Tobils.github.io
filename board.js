@@ -19,7 +19,7 @@ const num = (el, a) => parseFloat(el.getAttribute(a));
 // Board poses per section. rot: turn so that connector faces the camera; focus: point brought to centre;
 // elev/dist: camera angle and distance; ox: desktop shift right (share of width); oy: phone shift down
 const POSES = {
-  hero:     { rot: 0,                focus: [0, 0],       elev: 50, dist: 11.5, ox: 0.2, oy: 0.2,   lit: "all" },
+  hero:     { rot: 0,                focus: [0, 0],       elev: 50, dist: 10, ox: 0.14, oy: 0.2,   lit: "all" },
   firmware: { rot: Math.PI / 2,      focus: [-1.5, -0.4], elev: 46, dist: 6.6, ox: 0.24, oy: -0.18, lit: "firmware" },
   mobile:   { rot: 0,                focus: [0.3, 1.3],   elev: 46, dist: 6.6, ox: 0.24, oy: -0.18, lit: "mobile" },
   backend:  { rot: -Math.PI / 2,     focus: [1.5, 0.4],   elev: 46, dist: 6.6, ox: 0.24, oy: -0.18, lit: "backend" },
