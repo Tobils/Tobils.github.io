@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ade Suhada</title>
-<meta name="description" content="Ade Suhada, software engineer in Jakarta. Backends, web and mobile apps, and the firmware that talks to them.">
+<meta name="description" content="Ade Suhada, software and DevOps engineer in Jakarta. Order and warehouse systems at Praktis, and the multi-cloud infrastructure they run on.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <main>
@@ -16,10 +16,11 @@
     <p class="hint" aria-hidden="true">Scroll to explore the board</p>
     <div class="intro">
       <h1>Ade Suhada</h1>
-      <p class="lede">Software engineer in Jakarta, from firmware to web and mobile apps.</p>
+      <p class="lede">Software and DevOps engineer in Jakarta.</p>
+      <p class="about">At Praktis since January 2021, I own the Order Management and Warehouse Management systems end to end, and the multi-cloud infrastructure they run on: AWS EKS, BytePlus in Jakarta and k3s on VPS. Before that, embedded systems from 2018, then backend APIs. Electronics and Instrumentation graduate of Universitas Gadjah Mada.</p>
     </div>
 
-    <figure class="board" aria-label="A circuit board: one chip wired to four connectors labelled firmware, backend, web and mobile">
+    <figure class="board" aria-label="A circuit board: one chip wired to four connectors labelled embedded, backend, cloud and supply chain">
       <svg viewBox="0 0 560 420" role="img" aria-hidden="true">
         <rect class="pcb" x="10" y="10" width="540" height="400" rx="18"/>
         <g class="hole"><circle cx="40" cy="40" r="13"/><circle cx="520" cy="40" r="13"/><circle cx="40" cy="380" r="13"/><circle cx="520" cy="380" r="13"/></g>
@@ -40,8 +41,8 @@
         <rect class="chip" x="214" y="144" width="132" height="132" rx="6"/>
         <circle class="pin1" cx="230" cy="160" r="3"/>
         <text class="chip-label" x="280" y="206" text-anchor="middle">ADE SUHADA</text>
-        <text class="chip-label chip-sub" x="280" y="226" text-anchor="middle">SOFTWARE ENGINEER</text>
-        <text class="chip-label chip-sub" x="280" y="240" text-anchor="middle">JAKARTA</text>
+        <text class="chip-label chip-sub" x="280" y="226" text-anchor="middle">SOFTWARE &amp; DEVOPS</text>
+        <text class="chip-label chip-sub" x="280" y="240" text-anchor="middle">ENGINEER, JAKARTA</text>
 
         <g class="vias">
           <circle data-group="firmware" cx="60" cy="130" r="7"/><circle data-group="firmware" cx="60" cy="150" r="7"/><circle data-group="firmware" cx="60" cy="170" r="7"/><circle data-group="firmware" cx="60" cy="190" r="7"/><circle data-group="firmware" cx="60" cy="210" r="7"/>
@@ -51,10 +52,10 @@
         </g>
 
         <g class="silk">
-          <text x="46" y="110">J1 Firmware</text>
+          <text x="46" y="110">J1 Embedded</text>
           <text x="540" y="318" text-anchor="end">J2 Backend</text>
-          <text x="300" y="56">J3 Web</text>
-          <text x="264" y="376" text-anchor="end">J4 Mobile</text>
+          <text x="300" y="56">J3 Cloud</text>
+          <text x="264" y="376" text-anchor="end">J4 Supply chain</text>
           <text x="352" y="136">U1</text>
           <text x="490" y="94" text-anchor="end">rev 2026</text>
         </g>
@@ -63,36 +64,74 @@
   </header>
 
   <section class="years" aria-labelledby="years-title">
-    <h2 id="years-title">What I built, year by year</h2>
+    <h2 id="years-title">From the lab bench to production, year by year</h2>
     <ol class="trace">
-      <li id="y2019" data-pose="firmware"><span class="year">2019</span><div data-year="2019"><p class="port">J1 Firmware</p><h3>Embedded and media</h3><p>WebSockets on ESP32, a UART link between a Teensy and an ESP32, GStreamer and VLC players on a Raspberry Pi. Mostly C and C++.</p></div></li>
-      <li id="y2020" data-pose="mobile"><span class="year">2020</span><div data-year="2020"><p class="port">J4 Mobile</p><h3>Mobile apps and first backends</h3><p>Flutter chat and shop apps, APIs in Go and Laravel, Spring Boot, and a chatbot on Rasa.</p></div></li>
-      <li id="y2021" data-pose="backend"><span class="year">2021</span><div data-year="2021"><p class="port">J2 Backend</p><h3>NestJS services</h3><p>Microservices for users and auth, MQTT and Pusher for realtime, email and SMS one-time codes, plus React Native apps.</p></div></li>
-      <li id="y2022" data-pose="infra"><span class="year">2022</span><div data-year="2022"><p class="port">U1, the chip</p><h3>Infrastructure and messaging</h3><p>Kubernetes deployments, Kafka with NestJS, a Grafana course, Spring services, and a first SwiftUI app.</p></div></li>
-      <li id="y2023" data-pose="web"><span class="year">2023</span><div data-year="2023"><p class="port">J3 Web</p><h3>Python and graphics</h3><p>A Django request logger, a small load balancer, Three.js geometry, and another Flutter app.</p></div></li>
-      <li id="y2024" data-pose="tooling"><span class="year">2024</span><div data-year="2024"><p class="port">U1, the chip</p><h3>Own tooling</h3><p>A Neovim setup in Lua that I keep in my dotfiles, and small Python utilities.</p></div></li>
+      <li id="y2016" data-pose="embedded"><span class="year">2016</span><div data-year="2016"><p class="port">J1 Embedded</p><h3>Control and automation</h3><p>Intern at Indonesia Power in Cilegon, working with field sensors and PLCs wired into SCADA, while studying Electronics and Instrumentation at Universitas Gadjah Mada.</p></div></li>
+      <li id="y2017" data-pose="bench"><span class="year">2017–2018</span><div data-year="2017–2018"><p class="port">U1, the chip</p><h3>Lab bench to the field</h3><p>Graduated from UGM and stayed on as an assistant in the basic electronics and instrumentation lab. In mid-2018, an expedition with PLN in West Papua, surveying electricity, demographics and renewable energy in remote villages.</p></div></li>
+      <li id="y2018" data-pose="yocto"><span class="year">2018–2019</span><div data-year="Nov 2018 – Oct 2019"><p class="port">J1 Embedded</p><h3>Embedded Linux</h3><p>Embedded system engineer at Widya Indonesia in Yogyakarta, building a smart speaker on an embedded board with Yocto Linux. On the side: WebSockets on ESP32, a UART link between a Teensy and an ESP32, GStreamer and VLC on a Raspberry Pi.</p></div></li>
+      <li id="y2019" data-pose="backend"><span class="year">2019–2021</span><div data-year="Nov 2019 – Jan 2021"><p class="port">J2 Backend</p><h3>Backend APIs</h3><p>Software engineer at Widya Informasi Nusantara: the smart speaker's content API in NestJS, chatbot and third-party integrations, load-testing research with Gatling and Locust. On the side: Flutter apps, APIs in Go and Laravel, Spring Boot, a Rasa chatbot.</p></div></li>
+      <li id="y2021" data-pose="supply"><span class="year">2021</span><div data-year="Jan 2021"><p class="port">J4 Supply chain</p><h3>Joining Praktis</h3><p>Software engineer at Praktis in Jakarta, owning the Order Management and Warehouse Management systems end to end: moving the monolith to microservices, third-party API integrations, code review. Also NestJS services for users and auth, with MQTT and Pusher for realtime.</p></div></li>
+      <li id="y2022" data-pose="cloud"><span class="year">2022</span><div data-year="2022"><p class="port">J3 Cloud</p><h3>Kubernetes</h3><p>Kubernetes deployments and the KodeKloud Kubernetes Lab for Beginners course, Kafka with NestJS, a Grafana course, Spring services and a first SwiftUI app.</p></div></li>
+      <li id="y2023" data-pose="tooling"><span class="year">2023–2024</span><div data-year="2023 – 2024"><p class="port">U1, the chip</p><h3>Python, graphics, own tooling</h3><p>A Django request logger, a small load balancer, Three.js geometry, another Flutter app, and a Neovim setup in Lua that lives in my dotfiles.</p></div></li>
+      <li id="ynow" data-pose="now"><span class="year">Now</span><div data-year="Now"><p class="port">J3 Cloud</p><h3>Software and DevOps</h3><p>Still at Praktis, now also running the infrastructure the OMS and WMS live on: AWS EKS, BytePlus in Jakarta and k3s on VPS, shipped with GitLab CI and FluxCD, watched with Prometheus, Grafana and Loki.</p></div></li>
     </ol>
   </section>
   <nav class="years-nav" aria-label="Years">
-    <a href="#y2019">2019</a><a href="#y2020">2020</a><a href="#y2021">2021</a><a href="#y2022">2022</a><a href="#y2023">2023</a><a href="#y2024">2024</a>
+    <a href="#y2016">2016</a><a href="#y2017">2017</a><a href="#y2018">2018</a><a href="#y2019">2019</a><a href="#y2021">2021</a><a href="#y2022">2022</a><a href="#y2023">2023</a><a href="#ynow">Now</a>
   </nav>
   <svg id="leader" aria-hidden="true"><polyline fill="none" points=""/><circle r="6" cx="-20" cy="-20"/></svg>
 
+  <section class="stack" data-pose="work" aria-labelledby="work-title">
+    <h2 id="work-title">Selected work</h2>
+    <div class="panel">
+      <ol class="work">
+        <li><h3>A smaller AWS bill</h3><p>Non-production workloads were running on AWS EKS. I moved them to k3s on a VPS, shut down the dev EKS cluster and cleaned up unused EBS volumes to cut AWS costs.</p></li>
+        <li><h3>BytePlus Jakarta in Terraform</h3><p>Built the BytePlus environment in Jakarta as code: VPC, NAT, OpenVPN, a VKE cluster and IRSA, so every change goes through review.</p></li>
+        <li><h3>GitOps with FluxCD</h3><p>Every manifest goes through separate production and staging repositories, with no manual <code>kubectl apply</code>. I also fixed image automation so new builds roll out on their own.</p></li>
+        <li><h3>GitLab CI on Kubernetes</h3><p>Runners on Kubernetes build images with Kaniko, without privileged Docker. When jobs started failing to fetch source, I traced the root cause down to the Gitaly logs.</p></li>
+        <li><h3>An expired certificate</h3><p>The self-hosted GitLab's SSL certificate expired. I renewed it and automated the renewal so it does not happen again.</p></li>
+        <li><h3>One place for metrics and logs</h3><p>Centralised observability with Prometheus, Grafana, Loki and Fluent Bit.</p></li>
+        <li><h3>Email that is harder to spoof</h3><p>Turned on 10 Gmail safety protections and tested them with spoofed emails, then rolled out SPF, DKIM and DMARC in stages.</p></li>
+        <li><h3>Internal tooling</h3><p>A private container registry, and n8n for internal automation.</p></li>
+      </ol>
+      <h3 class="sub">On the side</h3>
+      <ul class="side">
+        <li>Indonesian text-to-speech in Rust, on ONNX with my own grapheme-to-phoneme rules</li>
+        <li>An AI-driven DevOps agent</li>
+        <li>Anti-scam education content, made with open-source tools</li>
+      </ul>
+    </div>
+  </section>
+
   <section class="stack" data-pose="tools" aria-labelledby="stack-title">
-    <h2 id="stack-title">Tools I work with</h2>
-    <dl>
-      <div><dt>Languages</dt><dd>TypeScript, Go, Python, Java, Kotlin, Dart, C and C++, PHP</dd></div>
-      <div><dt>Backend</dt><dd>NestJS, Django, Spring Boot, Laravel, PostgreSQL, Kafka, MQTT</dd></div>
-      <div><dt>Apps</dt><dd>React, Vue, Flutter, React Native</dd></div>
-      <div><dt>Devices and ops</dt><dd>ESP32, Raspberry Pi, Docker, Kubernetes, Grafana</dd></div>
-    </dl>
+    <h2 id="stack-title">Skills and education</h2>
+    <div class="panel">
+      <dl>
+        <div><dt>Backend and APIs</dt><dd>Python, Go, NestJS, PHP, third-party API integrations, microservices</dd></div>
+        <div><dt>Business systems</dt><dd>Order management, warehouse management, supply chain</dd></div>
+        <div><dt>Cloud</dt><dd>AWS (EKS, EBS, EC2), BytePlus (VKE, VPC, NAT), VPS</dd></div>
+        <div><dt>Kubernetes</dt><dd>EKS, k3s, VKE, IRSA, Docker</dd></div>
+        <div><dt>GitOps and CI/CD</dt><dd>FluxCD with image automation, GitLab CI, GitLab Runner on Kubernetes, Kaniko, self-hosted GitLab</dd></div>
+        <div><dt>Infrastructure as code</dt><dd>Terraform for VPC, NAT, OpenVPN, clusters and IAM</dd></div>
+        <div><dt>Observability</dt><dd>Prometheus, Grafana, Loki, Fluent Bit</dd></div>
+        <div><dt>Testing</dt><dd>Gatling, Locust</dd></div>
+        <div><dt>Security</dt><dd>SPF, DKIM, DMARC, Gmail hardening</dd></div>
+        <div><dt>Automation</dt><dd>n8n, Bash, Python, AI agents (Claude Code)</dd></div>
+        <div><dt>Embedded and control</dt><dd>C++, Yocto, PLC, SCADA</dd></div>
+        <div><dt>Also used</dt><dd>TypeScript, Java, Kotlin, Dart, Flutter, React, Vue, React Native, Django, Spring Boot, Laravel, PostgreSQL, Kafka, MQTT, ESP32, Raspberry Pi</dd></div>
+      </dl>
+      <dl class="edu">
+        <div><dt>Education</dt><dd>BSc in Electronics and Instrumentation, Universitas Gadjah Mada, 2013–2017</dd></div>
+        <div><dt>Certificate</dt><dd>Kubernetes Lab for Beginners – Hands On, KodeKloud, June 2022</dd></div>
+      </dl>
+    </div>
   </section>
 </main>
 
 <footer>
   <div class="foot">
     <p>Ade Suhada, Jakarta</p>
-    <p class="links"><a class="btn" href="https://github.com/Tobils">GitHub profile</a> <a class="link" href="https://praktis.co">praktis.co</a></p>
+    <p class="links"><a class="btn" href="https://github.com/Tobils">GitHub profile</a> <a class="link" href="https://www.linkedin.com/in/ade-suhada-38a569175/">LinkedIn</a> <a class="link" href="https://praktis.co">praktis.co</a></p>
   </div>
 </footer>
 <script type="importmap">
@@ -101,6 +140,6 @@
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
 } }
 </script>
-<script type="module" src="board.js?v=6"></script>
+<script type="module" src="board.js?v=7"></script>
 </body>
 </html>
