@@ -71,6 +71,13 @@ h1 {
   color: var(--silk-2);
 }
 
+.about {
+  margin-top: 16px;
+  max-width: 52ch;
+  font-size: 16px;
+  color: var(--silk-3);
+}
+
 .actions {
   display: flex;
   align-items: center;
@@ -197,15 +204,27 @@ h3 {
 }
 
 /* Tools */
+.panel { margin-top: 48px; max-width: 960px; }
 .stack dl {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 32px 48px;
-  margin: 48px 0 0;
-  max-width: 960px;
+  margin: 0;
 }
+.stack dl.edu { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--hairline); }
 .stack dt { color: var(--silk-3); font-size: 15px; }
 .stack dd { margin: 4px 0 0; }
+
+/* Selected work */
+.work, .side { margin: 0; padding: 0; list-style: none; }
+.work {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 48px;
+}
+.work p, .side li { margin-top: 4px; color: var(--silk-2); }
+.sub { margin-top: 48px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em; color: var(--silk); }
 
 .foot {
   display: flex;
@@ -235,7 +254,7 @@ h3 {
   .trace { padding-left: 40px; }
   .trace li { grid-template-columns: 1fr; gap: 0; }
   .trace li::before { left: -40px; }
-  .stack dl { grid-template-columns: 1fr; gap: 24px; }
+  .stack dl, .work { grid-template-columns: 1fr; gap: 24px; }
 }
 
 /* Scroll mode: board.js pins the 3D board behind the page (html.has-3d) and turns it per section.
@@ -266,7 +285,7 @@ main, footer { position: relative; }
 }
 .has-3d .trace li::before { top: calc(50% - 12px); }
 .has-3d .trace li > div,
-.has-3d .stack dl {
+.has-3d .stack .panel {
   max-width: 400px;
   padding: 24px;
   border: 1px solid var(--hairline);
@@ -279,7 +298,9 @@ main, footer { position: relative; }
   flex-direction: column;
   justify-content: center;
 }
-.has-3d .stack dl { grid-template-columns: 1fr; gap: 20px; }
+.has-3d .stack .panel { max-width: 440px; margin-top: 24px; }
+.has-3d .stack dl, .has-3d .work { grid-template-columns: 1fr; gap: 20px; }
+.has-3d .stack dl.edu, .has-3d .sub { margin-top: 32px; }
 
 @media (max-width: 860px) {
   .has-3d .hero { min-height: 100svh; align-content: start; }
@@ -382,10 +403,13 @@ main, footer { position: relative; }
   transition: color 160ms var(--ease), background-color 160ms var(--ease);
 }
 .years-nav a:hover { color: var(--silk); }
+.has-3d .years-nav { transition: opacity 240ms var(--ease); }
+.has-3d .years-nav.is-past { opacity: 0; visibility: hidden; transition: opacity 240ms var(--ease), visibility 0s 240ms; }
 .years-nav a[aria-current] { color: var(--mask); background: var(--gold); }
 @media (max-width: 600px) {
   .has-3d .trace li > div { width: calc(100vw - 32px); }
-  .years-nav a { padding: 6px 7px; }
+  .has-3d .years-nav { gap: 0; }
+  .years-nav a { padding: 6px 5px; font-size: 14px; }
 }
 
-.has-3d .stack { padding-bottom: 96px; }
+.has-3d .stack { padding: 96px 0; }

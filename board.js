@@ -20,12 +20,15 @@ const num = (el, a) => parseFloat(el.getAttribute(a));
 // elev/dist: camera angle and distance; ox: desktop shift right (share of width); oy: phone shift down
 const POSES = {
   hero:     { rot: 0,                focus: [0, 0],       elev: 72, dist: 5, ox: 0, oy: 0, md: 0.8,  lit: "all" },
-  firmware: { rot: Math.PI / 2,      focus: [-1.5, -0.4], elev: 46, dist: 8.2, ox: 0.2, oy: -0.18, lit: "firmware" },
-  mobile:   { rot: 0,                focus: [0.3, 1.3],   elev: 46, dist: 8.2, ox: 0.2, oy: -0.18, lit: "mobile" },
+  embedded: { rot: Math.PI / 2,      focus: [-1.5, -0.4], elev: 46, dist: 8.2, ox: 0.2, oy: -0.18, lit: "firmware" },
+  bench:    { rot: Math.PI * 0.75,   focus: [0, 0],       elev: 18, dist: 7, ox: 0.2, oy: -0.18, lit: "chip" },
+  yocto:    { rot: Math.PI * 0.3,    focus: [-1.8, -0.3], elev: 32, dist: 6.5, ox: 0.2, oy: -0.18, lit: "firmware" },
   backend:  { rot: -Math.PI / 2,     focus: [1.5, 0.4],   elev: 46, dist: 8.2, ox: 0.2, oy: -0.18, lit: "backend" },
-  infra:    { rot: -Math.PI * 0.75,  focus: [0, 0],       elev: 18, dist: 7, ox: 0.2, oy: -0.18, lit: "chip" },
-  web:      { rot: -Math.PI,         focus: [-0.3, -1.3], elev: 46, dist: 8.2, ox: 0.2, oy: -0.18, lit: "web" },
+  supply:   { rot: 0,                focus: [0.3, 1.3],   elev: 46, dist: 8.2, ox: 0.2, oy: -0.18, lit: "mobile" },
+  cloud:    { rot: -Math.PI,         focus: [-0.3, -1.3], elev: 46, dist: 8.2, ox: 0.2, oy: -0.18, lit: "web" },
   tooling:  { rot: -Math.PI * 1.25,  focus: [0, 0],       elev: 80, dist: 5.8, ox: 0.2, oy: -0.18, lit: "chip" },
+  now:      { rot: -Math.PI * 0.85,  focus: [-0.3, -1.6], elev: 30, dist: 6.5, ox: 0.2, oy: -0.18, lit: "web" },
+  work:     { rot: -Math.PI * 1.5,   focus: [0, 0],       elev: 64, dist: 11.5, ox: 0.16, oy: -0.18, lit: "all" },
   tools:    { rot: -Math.PI * 2,     focus: [0, 0],       elev: 56, dist: 11.5, ox: 0.16, oy: -0.18, lit: "all" },
 };
 const sections = [...document.querySelectorAll("[data-pose]")];
@@ -155,18 +158,20 @@ const pulses = paths.map((p, i) => {
 
 // ---- callouts: each year's card is pinned to its part of the board ----
 const ANCHORS = { // board-local points the leader line starts from
-  firmware: [-2.2, 0.02, -0.4], mobile: [0.4, 0.02, 1.6], backend: [2.2, 0.02, 0.5],
-  infra: [0, 0.18, 0], web: [-0.4, 0.02, -1.6], tooling: [0, 0.18, 0],
+  embedded: [-2.2, 0.02, -0.4], yocto: [-2.2, 0.02, -0.4], backend: [2.2, 0.02, 0.5], supply: [0.4, 0.02, 1.6],
+  bench: [0, 0.18, 0], tooling: [0, 0.18, 0], cloud: [-0.4, 0.02, -1.6], now: [-0.4, 0.02, -1.6],
 };
 const cards = sections.map((s) => (ANCHORS[s.dataset.pose] ? s.querySelector(":scope > div") : null));
-const navLinks = [...document.querySelectorAll(".years-nav a")];
+const nav = document.querySelector(".years-nav");
+const navLinks = [...nav.querySelectorAll("a")];
+const lastCard = cards.findLastIndex(Boolean);
 const leader = document.getElementById("leader");
 const leaderPath = leader.querySelector("polyline");
 const leaderDot = leader.querySelector("circle");
 const hint = document.querySelector(".hint");
 
 // Click targets: an invisible box over each connector's pads, and the chip
-const HIT_TO_SECTION = { firmware: "y2019", mobile: "y2020", backend: "y2021", chip: "y2022", web: "y2023" };
+const HIT_TO_SECTION = { firmware: "y2018", mobile: "y2021", backend: "y2019", chip: "y2017", web: "ynow" };
 const hitMat = new THREE.MeshBasicMaterial({ visible: false });
 const hits = GROUPS.map((g) => {
   const pts = [...svg.querySelectorAll(`.vias circle[data-group="${g}"]`)].map((c) => [X(num(c, "cx")), Z(num(c, "cy"))]);
@@ -241,6 +246,7 @@ function placeCallout(f) {
   hint.style.opacity = 1 - smooth(0.05, 0.3, f);
   const active = Math.round(f);
   sections.forEach((_, i) => navLinks[i - 1]?.toggleAttribute("aria-current", i === active)); // nav lists the years only
+  nav.classList.toggle("is-past", f > lastCard + 0.5); // out of the way of the work and skills panels
   cards.forEach((card, i) => {
     if (!card) return;
     const show = i === active ? 1 - smooth(0.18, 0.42, Math.abs(f - i)) : 0;
